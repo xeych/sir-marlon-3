@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMart | Advanced CSS Demo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #3b82f6;
+            --light-blue: #dbeafe;
+            --bg-gray: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --success-green: #22c55e;
+            --sale-red: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-gray);
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+        }
+
+        .logo { font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+
+        .nav-buttons { display: flex; gap: 1rem; }
+        .btn-login { border: 1px solid #cbd5e1; padding: 0.5rem 1.5rem; border-radius: 8px; background: white; cursor: pointer; }
+        .btn-cart { background: var(--primary-blue); color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+        /* Hero Section */
+        .hero {
+            margin: 0 5% 3rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+            border-radius: 24px;
+            padding: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 { font-size: 2.5rem; margin: 0; }
+        .hero h1 span { color: #fbbf24; }
+        .hero p { color: #94a3b8; max-width: 500px; margin: 1rem 0 2rem; }
+        .btn-shop { background: var(--primary-blue); color: white; border: none; padding: 0.8rem 2rem; border-radius: 20px; font-weight: 600; cursor: pointer; }
+
+        /* Filter Section */
+        .filter-section { padding: 0 5%; margin-bottom: 2rem; }
+        .filter-chips { display: flex; gap: 10px; margin-top: 10px; }
+        .chip { padding: 8px 18px; border-radius: 20px; background: #e2e8f0; border: 1px solid #cbd5e1; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; }
+        .chip.active { background: var(--light-blue); border-color: var(--primary-blue); color: var(--primary-blue); }
+
+        /* Product Grid */
+        .products-container { padding: 0 5% 5rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+        .product-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .img-placeholder {
+            background: #f1f5f9;
+            height: 10px;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+       .img-placeholder {
+    background: #f1f5f9;
+    height: 10px; /* You can adjust this height */
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden; /* Keeps the image inside the rounded corners */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-placeholder img {
+    width: 100%;
+    height: 10%;
+    object-fit: contain; /* Use 'cover' if you want it to fill the whole box */
+    padding: 10px;       /* Adds a little breathing room around the product */
+} 
+
+
+
+        .badge { position: absolute; top: 20px; left: 20px; padding: 4px 10px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; }
+        .badge-sale { background: #fee2e2; color: var(--sale-red); }
+        .badge-low { background: #fef3c7; color: #d97706; }
+
+        .category { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .product-name { font-weight: bold; margin-bottom: 0.5rem; }
+        .specs { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; }
+        
+        .price-row { margin-bottom: 0.5rem; }
+        .price { font-weight: bold; color: #1e40af; }
+        .old-price { text-decoration: line-through; color: var(--text-muted); font-size: 0.8rem; margin-left: 5px; }
+
+        .rating { color: #fbbf24; font-size: 0.8rem; margin-bottom: 1.5rem; }
+        .rating span { color: var(--text-muted); }
+
+        .btn-add { width: 100%; padding: 0.8rem; border-radius: 10px; border: none; background: var(--light-blue); color: var(--primary-blue); font-weight: 600; cursor: pointer; margin-top: auto; }
+        .btn-added { background: var(--success-green); color: white; }
+
+        footer { text-align: center; padding: 2rem; border-top: 1px solid #e2e8f0; color: var(--text-muted); font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-shopping-cart"></i> TechMart</div>
+        <div class="nav-buttons">
+            <button class="btn-login">Login</button>
+            <button class="btn-cart"><i class="fas fa-shopping-basket"></i> Cart <span>3</span></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Big <span>Weekend Sale</span> on Gadgets</h1>
+        <p>Up to 40% off on selected laptops, headphones, and accessories. Limited stocks only.</p>
+        <button class="btn-shop">Shop Deals</button>
+    </section>
+
+    <section class="filter-section">
+        <h3>Filter by</h3>
+        <div class="filter-chips">
+            <div class="chip active">All</div>
+            <div class="chip">Laptops</div>
+            <div class="chip">Headphones</div>
+            <div class="chip">Accessories</div>
+        </div>
+    </section>
+
+    <main class="products-container">
+        <h3>Featured Products</h3>
+        <div class="product-grid">
+            
+            <div class="product-card" style="border: 1px dashed #fca5a5;">
+                <span class="badge badge-sale">Sale</span>
+                <div class="img-placeholder">Laptop</div>
+                   <img src="laptop.jpg" alt="">
+                <div class="product-name">Ultrabook Pro 14"</div>
+                <div class="specs">Intel i7 • 16GB RAM • 512GB SSD</div>
+                <div class="price-row">
+                    <span class="price">₱54,990</span>
+                    <span class="old-price">₱64,990</span>
+                </div>
+                <div class="rating">★★★★★ <span>(4.5)</span></div>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="img-placeholder">Headset</div>
+                <img src="headset.jpg" alt="">
+                <div class="product-name">Noise-Canceling Headphones</div>
+                <div class="specs">Wireless • 30h battery • Fast charge</div>
+                <div class="price-row"><span class="price">₱3,499</span></div>
+                <div class="rating">★★★★★ <span>(4.8)</span></div>
+                <button class="btn-add btn-added">✓ Added</button>
+            </div>
+
+            <div class="product-card">
+                <div class="img-placeholder">Mouse</div>
+                <div class="product-name">Ergonomic Wireless Mouse</div>
+                <img src="mouse.jpg" alt="">
+                <div class="specs">Silent click • 2.4 GHz • USB-C</div>
+                <div class="price-row"><span class="price">₱799</span></div>
+                <div class="rating">★★★★☆ <span>(4.2)</span></div>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <span class="badge badge-low">Low Stock</span>
+                <div class="img-placeholder">Keyboard</div>
+                <img src="keyboard.jpg" alt="">
+                <div class="product-name">Mechanical Keyboard (RGB)</div>
+                <div class="specs">Blue switches • RGB backlight</div>
+                <div class="price-row"><span class="price">₱2,199</span></div>
+                <div class="rating">★★★★☆ <span>(4.0)</span></div>
+                <button class="btn-add">Add to Cart</button>
+                <p style="color: var(--sale-red); font-size: 0.6rem; text-align: right; margin-top: 5px;">Hurry! Few left in stock.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 TechMart Online Store • Advanced CSS Demo
+    </footer>
+
+</body>
+</html>
